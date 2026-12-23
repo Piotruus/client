@@ -19,7 +19,7 @@ To podstawowy zestaw, a nie „wszystkie mody z Lunara": kolejne dodaje się w j
 - **Logo Flare** to znak z własnej czcionki (`flare:icons`, glif `\uE000`) doklejany przed nickiem. Przy Twoim nicku jest zawsze; przy innych tylko, gdy korzystają z launchera (pytamy API bota co 30 s; launcher wysyła sygnał obecności co 4 min).
 
 ## Budowanie
-**Bez instalowania czegokolwiek:** wrzuć ten folder na GitHub → *Actions → Build mod → Run workflow* → pobierz artefakt `flare-client-jar`.
+**Bez instalowania czegokolwiek:** wrzuć zawartość tego folderu na GitHub (pliki z głównego katalogu, **nie** sam folder) → *Actions → Build mod → Run workflow* → pobierz artefakt `flare-client-jar`.
 **Lokalnie:** JDK 21 + Gradle 8.12 → `gradle build` → `build/libs/flare-client-1.0.0.jar`.
 Wersje Fabric/Yarn w `gradle.properties` sprawdź na https://fabricmc.net/develop/template/ (Minecraft 1.21.4).
 
@@ -28,7 +28,7 @@ Skopiuj jar jako **`FlareClient/assets/mod/flare-client-1.21.4.jar`** (nazwa mus
 Przy starcie z Fabric launcher kopiuje mod do folderu gry, doinstalowuje Fabric API i przekazuje adres API (`-Dflare.api=…`).
 
 ## Co sprawdziłem, a czego nie
-**Sprawdzone (skompilowane i przetestowane):** cały rdzeń `pl.flare.core` – moduły, menu (klikanie, zakładki, wyszukiwarka, przewijanie), układ HUD, konfiguracja, klient API na prawdziwym lokalnym serwerze HTTP. Uruchom: `sh tools/run-tests.sh` (16 testów, 161 sprawdzeń). Podglądy w `mod-*.png` są rysowane tym samym kodem (`tools/RenderPreview.java`), ale czcionka i tło są przybliżone.
+**Sprawdzone (skompilowane i przetestowane):** cały rdzeń `pl.flare.core` – moduły, menu (klikanie, zakładki, wyszukiwarka, przewijanie), układ HUD, konfiguracja, klient API na prawdziwym lokalnym serwerze HTTP. Uruchom: `sh tools/run-tests.sh` (16 testów, 161 sprawdzeń).
 **NIE sprawdzone:** warstwa łącząca z Minecraftem (`pl.flare.mc`, `pl.flare.mixin`). Kompiluje się tylko z moimi atrapami API, co wyłapuje literówki, ale **nie dowodzi zgodności z prawdziwymi nazwami z gry**. Nie uruchamiałem tego w Minecrafcie.
 
 ### Założenia o API 1.21.4 (Yarn) do zweryfikowania przy pierwszej kompilacji

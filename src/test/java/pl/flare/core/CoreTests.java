@@ -177,7 +177,7 @@ public final class CoreTests {
             for (char c : "własny".toCharArray()) check(menu.charTyped(c), "wpisanie " + c); menu.render(h, 0, 0);
             check(menu.hits().stream().anyMatch(x -> x.label().equals("toggle:ownname")), "znaleziono moduł"); check(menu.hits().stream().noneMatch(x -> x.label().equals("toggle:fps")), "reszta ukryta");
             menu.key(MenuModel.KEY_BACKSPACE); eq(menu.search(), "własn", "backspace"); check(menu.key(MenuModel.KEY_ESC) && !menu.searchFocused() && !menu.closeRequested, "Esc zdejmuje fokus");
-            click(menu, "toggle:ownname".equals("") ? "" : "options:ownname"); check(menu.key(MenuModel.KEY_ESC), "Esc w opcjach"); eq(menu.view(), MenuModel.View.GRID, "wraca do siatki");
+            click(menu, "options:ownname"); check(menu.key(MenuModel.KEY_ESC), "Esc w opcjach"); eq(menu.view(), MenuModel.View.GRID, "wraca do siatki");
             menu.key(MenuModel.KEY_ESC); check(menu.closeRequested, "Esc w siatce prosi o zamknięcie");
             menu.render(h, 0, 0); for (int i = 0; i < 30; i++) menu.charTyped('x'); eq(menu.search().length() <= 24, true, "limit długości");
         });
