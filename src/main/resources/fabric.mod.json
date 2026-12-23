@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "flare",
+  "version": "${version}",
+  "name": "Flare Client",
+  "description": "Menu modów (Prawy Shift), HUD i własny nametag dla launchera Flare Client.",
+  "authors": ["Flare Client"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/flare/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.flare.mc.FlareMod"] },
+  "mixins": ["flare.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "providers": [
+    { "type": "bitmap", "file": "flare:font/logo.png", "ascent": 8, "height": 9, "chars": ["\uE000"] }
+  ]
+}
